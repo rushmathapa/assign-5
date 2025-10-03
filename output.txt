@@ -1,0 +1,14 @@
+Inserted 1
+Inserted 2
+Inserted 5
+Inserted 34
+Inserted 120
+Inserted 45
+No valid value to perform INSERT operation
+45 is Found
+123 is NOT FOUND
+35 is NOT FOUND
+90 is NOT FOUND
+Inserted 10
+Inserted 45
+No valid value to perform SEARCH operation

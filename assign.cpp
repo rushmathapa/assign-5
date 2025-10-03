@@ -1,5 +1,7 @@
 #include <iostream>
 #include <fstream>
+#include <sstream>
+#include <string>
 
 const int MAX_SIZE = 100;
 
@@ -89,9 +91,45 @@ int main() {
     }
 
     SortedList list;
-
-    // Read input and perform operations
+    std::string line;
+    std::string command;
     int value;
+
+    while (getline(inputFile, line)){
+        if (line.empty()) continue; //skipping empty lines
+        std::stringstream ss(line);
+        ss >> command;
+
+        //std::cout << command << "\n";
+        if (command == "INSERT"){
+            if (ss >> value){
+                ItemType item(value);
+                list.insert(item);
+                std::cout << "Inserted " << value << "\n";
+                outputFile << "Inserted " << value << "\n";
+
+            } else {
+                std::cout << "No valid entry\n";
+                outputFile << "No valid value to perform INSERT operation\n";
+            }
+        }
+         else if (command == "SEARCH"){
+            if (ss >> value){
+                bool found = list.search(value);
+                std::cout << value << " is " << (found ? "Found" : "NOT FOUND") << "\n";
+                outputFile << value << " is " << (found ? "Found" : "NOT FOUND") << "\n";
+            } else {
+                std::cout << "Not a valid entry\n";
+                outputFile << "No valid value to perform SEARCH operation\n";
+            }
+        } else {
+            std::cout << "Not a valid command\n";
+            outputFile << "Not a valid command\n";
+
+        }
+    }
+    // Read input and perform operations
+    /*int value;
     while (inputFile >> value) {
         ItemType item(value);
         list.insert(item);
@@ -108,7 +146,7 @@ int main() {
         ItemType item(value);
         bool found = list.search(item);
         outputFile << (found ? "Found" : "Not Found") << '\n';
-    }
+    }*/
 
     // Close input and output files
     inputFile.close();
